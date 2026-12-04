@@ -77,7 +77,7 @@ export default function ExperienceSurvey() {
           <div className="relative flex min-h-80 flex-col items-center justify-center px-7 py-10 text-center">
             <div className="mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-brand text-white shadow-lg shadow-brand/25"><Heart size={30} fill="currentColor" /></div>
             <h2 id="experience-survey-title" className="text-3xl text-ink">¡Gracias por contarnos!</h2>
-            <p className="mt-3 max-w-xs text-sm leading-6 text-ink-soft">Tu opinión nos ayuda a hacer de Willay una experiencia aún mejor para las familias.</p>
+            <p className="mt-3 max-w-xs text-sm leading-6 text-ink-soft">Tu opinión nos ayuda a hacer de Willay una experiencia aún mejor para quienes la usan.</p>
             <button type="button" onClick={() => setIsOpen(false)} className="mt-7 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand">Continuar navegando</button>
           </div>
         ) : (

@@ -1,10 +1,12 @@
-import { Laptop, Lock, MapPinned, Database } from 'lucide-react'
+import { Laptop, Lock, MapPinned, Database, ScanLine, History } from 'lucide-react'
 import Reveal from '../components/Reveal'
 
 const items = [
   { icon: MapPinned, label: 'Para instituciones públicas y privadas' },
+  { icon: ScanLine, label: 'Asistencia con tarjeta RFID o código QR' },
   { icon: Database, label: 'Información centralizada' },
-  { icon: Lock, label: 'Acceso seguro' },
+  { icon: Lock, label: 'Acceso seguro según el rol' },
+  { icon: History, label: 'Registro de actividad del equipo' },
   { icon: Laptop, label: 'Disponible desde cualquier dispositivo' },
 ]
 

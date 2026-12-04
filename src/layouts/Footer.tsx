@@ -34,8 +34,8 @@ export default function Footer() {
           <Reveal className="flex flex-col gap-4">
             <Logo className="h-8 w-8" withWordmark />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              Gestión escolar con control de asistencia por RFID. Todo el control de tu
-              institución educativa en un solo lugar
+              Asistencia, comunicados y reportes para tu institución educativa, en un solo
+              lugar
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
@@ -95,7 +95,7 @@ export default function Footer() {
 
         <Reveal delay={150} className="mt-12 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-ink-faint">
-            © {new Date().getFullYear()} Willay. Todos los derechos reservados.
+            © {new Date().getFullYear()} Willay Support SAC. Todos los derechos reservados.
           </p>
           <div className="flex gap-6">
             <a href="/politica-de-privacidad" className="text-xs text-ink-faint transition-colors hover:text-ink-soft">Política de privacidad</a>

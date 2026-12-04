@@ -270,8 +270,8 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Con gusto 😊 Para no repetirte lo que ya ves en la página, dime qué parte te interesa y te la cuento con un ejemplo del día a día.',
       quickReplies: [
         q('asistencia', 'Asistencia', 'Cuéntame sobre la asistencia'),
-        q('alertas', 'Avisos a las familias', 'Cuéntame sobre los avisos a las familias'),
-        q('libretas', 'Libretas', 'Cuéntame sobre las libretas'),
+        q('alertas', 'Avisos en tiempo real', 'Cuéntame sobre los avisos en tiempo real'),
+        q('libretas', 'Notas y libretas', 'Cuéntame sobre las notas y libretas'),
         q('comunicados', 'Comunicados', 'Cuéntame sobre los comunicados'),
         q('reportes', 'Reportes', 'Cuéntame sobre los reportes'),
         q('app', 'La app', 'Cuéntame sobre la app'),
@@ -313,9 +313,9 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Piensa en la entrada de las 7:30. El estudiante pasa su tarjeta por el lector (o el personal escanea el código QR de su credencial con el celular) y Willay registra la hora al instante.',
     },
     {
-      text: 'Según el horario que defina tu institución, lo marca como puntual o tardanza, y la familia y tu equipo lo ven en la plataforma de inmediato. Sin planillas ni digitar después.',
+      text: 'Según los turnos que defina tu institución, lo marca como puntual o tardanza, y los apoderados y tu equipo lo ven en la plataforma de inmediato. Sin planillas ni digitar después.',
       quickReplies: [
-        q('alertas', 'Avisos a las familias', 'Cuéntame sobre los avisos a las familias'),
+        q('alertas', 'Avisos en tiempo real', 'Cuéntame sobre los avisos en tiempo real'),
         q('start', '¿Qué necesito para empezar?'),
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
       ],
@@ -327,17 +327,17 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Cuando el estudiante ingresa o sale, el apoderado recibe el aviso dentro de Willay. Si usa la app Android y activa las notificaciones, le llega también al celular, como cualquier mensaje.',
     },
     {
-      text: 'Lo mismo pasa cuando se publica una libreta o un comunicado nuevo.',
+      text: 'Lo mismo pasa con un comunicado nuevo y, si el módulo de libretas está activo, cuando se publica una libreta.',
       quickReplies: [
         q('app', 'Sobre la app', 'Cuéntame sobre la app'),
-        q('libretas', 'Libretas', 'Cuéntame sobre las libretas'),
+        q('libretas', 'Notas y libretas', 'Cuéntame sobre las notas y libretas'),
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
       ],
     },
   ],
 
   libretas: () => [
-    { text: 'El tutor de cada aula sube la libreta oficial de tu institución (escaneada o en PDF) cada bimestre.' },
+    { text: 'Las notas y libretas son un módulo opcional. El tutor de cada aula sube la libreta oficial de tu institución (escaneada o en PDF) cada bimestre.' },
     {
       text: 'La familia la consulta y la descarga cuando quiera, sin esperar la reunión presencial. Tú sigues usando tu formato de siempre.',
       quickReplies: [
@@ -350,9 +350,9 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   comunicados: () => [
     {
-      text: 'Puedes enviar un comunicado a toda la institución o solo a un aula, y ver quién ya lo leyó y quién todavía no. Así no dependes de preguntar "¿les llegó el mensaje?".',
+      text: 'Puedes enviar un comunicado a toda la institución o solo a un aula, con una imagen si quieres, y ver quién ya lo leyó y quién todavía no. Así no dependes de preguntar "¿les llegó el mensaje?".',
       quickReplies: [
-        q('alertas', 'Avisos a las familias', 'Cuéntame sobre los avisos a las familias'),
+        q('alertas', 'Avisos en tiempo real', 'Cuéntame sobre los avisos en tiempo real'),
         q('reportes', 'Reportes', 'Cuéntame sobre los reportes'),
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
       ],
@@ -364,7 +364,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'El padrón de estudiantes y los registros de asistencia se exportan a Excel en segundos, listos para compartir con dirección. Además, en el panel ves indicadores en tiempo real, como la asistencia del día.',
       quickReplies: [
         q('asistencia', 'Asistencia', 'Cuéntame sobre la asistencia'),
-        q('libretas', 'Libretas', 'Cuéntame sobre las libretas'),
+        q('libretas', 'Notas y libretas', 'Cuéntame sobre las notas y libretas'),
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
       ],
     },
@@ -373,7 +373,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
   app: () => [
     { text: 'La app de Willay ya está disponible en Google Play para Android. La versión para iPhone llegará próximamente.' },
     {
-      text: 'Las familias reciben los avisos de ingreso y salida, y el personal puede registrar asistencia escaneando el código QR con la cámara.',
+      text: 'Los apoderados reciben los avisos de ingreso y salida en el celular, y el personal puede registrar asistencia escaneando el código QR con la cámara.',
       links: [{ label: 'Ver en Google Play', href: PLAY_STORE_URL, external: true }],
       quickReplies: [
         q('offline', '¿Y si se cae el internet?'),
@@ -405,7 +405,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
       text: 'Los datos son de tu institución: ella es la titular del banco de datos y Willay solo los procesa por encargo suyo, bajo la Ley N.° 29733. No se usan para publicidad ni se venden.',
     },
     {
-      text: 'Y cada perfil (dirección, docentes, estudiantes, familias y administrativos) accede solo a lo que le corresponde.',
+      text: 'Y cada perfil (dirección, docentes, estudiantes, apoderados y administración) accede solo a lo que le corresponde. Además, el administrador puede ver en Actividad quién hizo cada cambio en su institución.',
       links: [{ label: 'Política de privacidad', href: '/politica-de-privacidad', external: true }],
       quickReplies: [q('demo', 'Ver una demostración', 'Quiero ver una demostración'), q('human', 'Hablar con el equipo')],
     },
@@ -427,7 +427,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   start: () => [
     {
-      text: 'Primero cargamos tus aulas, estudiantes, docentes y apoderados; la matrícula se puede importar masivamente desde Excel, sin digitar uno por uno.',
+      text: 'Primero activamos contigo los módulos que tu institución necesita y cargamos tus aulas, estudiantes, docentes y apoderados; la matrícula se puede importar masivamente desde Excel, sin digitar uno por uno.',
     },
     {
       text: 'Después se coordina la parte física: las tarjetas de los estudiantes y los lectores RFID. También se puede registrar con el código QR de la credencial desde el celular del personal. Los tiempos los define el equipo contigo según tu institución.',
@@ -441,7 +441,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   cursos: () => [
     {
-      text: 'Willay Academy es una academia con cursos para todas las edades, y se van sumando cursos nuevos. Ya tiene su primer curso: Ruta Excel Analista, que empieza desde cero y llega hasta Power Query y VBA, con 17 bloques, 70 lecciones y 310 ejercicios. Tu guía es Max, que te explica Excel paso a paso, con dibujos y juegos, aunque nunca lo hayas usado.',
+      text: 'Willay Academy es una academia con cursos para todas las edades, y se van sumando cursos nuevos. Hoy hay dos cursos: Ruta Excel Analista, que empieza desde cero y llega hasta Power Query y VBA (17 bloques, 70 lecciones y 310 ejercicios), y Python para Backend, que va desde cero hasta construir una API (9 bloques, 36 lecciones y 221 ejercicios). Tu guía es Max, que te explica paso a paso, con dibujos y juegos, aunque nunca hayas programado ni usado Excel. Al crear tu cuenta ves qué bloques están abiertos y qué cursos se compran.',
       links: [
         { label: 'Crear cuenta', href: ACADEMY_REGISTER_URL, external: true },
         { label: 'Ya tengo cuenta', href: ACADEMY_COURSE_URL, external: true },
@@ -467,7 +467,7 @@ const TOPICS: Record<string, () => BotStep[]> = {
 
   pagos: () => [
     {
-      text: 'Sí, los pagos en línea forman parte de lo que ofrece Willay. Cómo se configuran para tu institución lo ve el equipo contigo en la demostración.',
+      text: 'Por ahora Willay no incluye el cobro de pensiones. Los pagos en línea que existen hoy son los de algunos cursos de Willay Academy, con Yape, Plin o PayPal. Si el cobro de pensiones es importante para tu institución, cuéntaselo al equipo y lo tenemos en cuenta.',
       quickReplies: [
         q('demo', 'Ver una demostración', 'Quiero ver una demostración'),
         q('pricing', 'Planes y precios', 'Quiero más información sobre los planes'),

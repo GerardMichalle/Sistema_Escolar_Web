@@ -9,17 +9,18 @@ const traditional = [
   'Registros físicos de asistencia',
   'Información dispersa',
   'Seguimiento difícil',
-  'Comunicación lenta con las familias',
+  'Avisos que llegan tarde o no llegan',
   'Reportes que toman horas',
-  'Libretas que se entregan solo en reunión presencial',
+  'Cambios sin saber quién los hizo',
 ]
 
 const withWillay = [
-  'Asistencia automatizada por RFID',
-  'Información centralizada, cursos gratuitos y pagos en línea',
-  'Alertas inmediatas dentro de la plataforma',
-  'Reportes en segundos',
-  'Libretas disponibles en línea en cualquier momento',
+  'Asistencia automática con tarjeta RFID o código QR',
+  'Información centralizada, con acceso según el rol de cada persona',
+  'Avisos inmediatos en la plataforma y en el celular',
+  'Comunicados con seguimiento de quién los leyó',
+  'Reportes y exportación a Excel en segundos',
+  'Registro de actividad: quién hizo cada cambio',
 ]
 
 type Tab = 'tradicional' | 'willay'

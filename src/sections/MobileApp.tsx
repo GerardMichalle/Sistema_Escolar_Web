@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  BatteryFull,
   Bell,
   Check,
   ChevronLeft,
@@ -9,6 +10,9 @@ import {
   RefreshCw,
   ScanLine,
   ShieldCheck,
+  Signal,
+  User,
+  Wifi,
   WifiOff,
 } from 'lucide-react'
 import Container from '../components/Container'
@@ -19,31 +23,41 @@ import StoreBadges from '../components/StoreBadges'
 
 // `screen` enlaza cada punto con la pantalla del teléfono que lo ilustra
 const points: { icon: typeof Bell; text: string; screen?: number }[] = [
-  { icon: Bell, text: 'Avisos de ingreso, salida y comunicados directo en el celular de las familias', screen: 0 },
+  { icon: Bell, text: 'Avisos de ingreso, salida y comunicados directo en el celular', screen: 0 },
   { icon: ScanLine, text: 'El personal registra asistencia escaneando el código QR de la credencial con la cámara', screen: 1 },
   { icon: WifiOff, text: 'Si se cae el internet, las lecturas se guardan y se envían al volver la conexión', screen: 2 },
   { icon: ShieldCheck, text: 'Sin publicidad y con permisos mínimos: cámara solo para el QR, notificaciones opcionales' },
 ]
 
 const screens = [
-  { label: 'Avisos para las familias' },
+  { label: 'Avisos en el celular' },
   { label: 'Escáner de QR para el personal' },
   { label: 'Lecturas guardadas sin conexión' },
 ]
 
-// En celular las etiquetas quedan sobre los bordes del teléfono (sobre zonas vacías);
-// desde `sm` cuelgan hacia afuera, como en la demo. "Comunicado enviado" solo en pantallas grandes.
+// Los avisos cuelgan fuera del teléfono, así que solo se muestran donde hay lugar a los lados (desde `md`).
+// En celular se ocultan: se cortaban en el borde de la pantalla y tapaban el contenido del teléfono
 const floatingBadges = [
-  { text: 'Entrada registrada · 07:38', className: 'left-[-5%] top-[16%] sm:left-[-30%]', delay: '0s' },
-  { text: 'Comunicado enviado', className: 'hidden sm:block sm:right-[-40%] sm:top-[34%]', delay: '1.2s' },
-  { text: 'Salida registrada · 13:05', className: 'left-[-5%] bottom-[6%] sm:left-[-30%] sm:bottom-[12%]', delay: '2.4s' },
-  { text: 'Lectura sincronizada', className: 'right-[-5%] bottom-[8%] sm:right-[-32%]', delay: '0.6s' },
+  { text: 'Entrada registrada · 07:38', className: 'hidden md:block md:left-[-58%] md:top-[16%]', delay: '0s' },
+  { text: 'Comunicado enviado', className: 'hidden md:block md:right-[-58%] md:top-[34%]', delay: '1.2s' },
+  { text: 'Salida registrada · 13:05', className: 'hidden md:block md:left-[-58%] md:bottom-[24%]', delay: '2.4s' },
+  { text: 'Lectura sincronizada', className: 'hidden md:block md:right-[-58%] md:bottom-[12%]', delay: '0.6s' },
 ]
 
 const notifications = [
-  { icon: LogOut, title: 'Salida registrada', detail: 'Camila salió de la institución', time: '13:05' },
-  { icon: Megaphone, title: 'Nuevo comunicado', detail: 'Reunión de padres de familia el viernes', time: '11:20' },
-  { icon: Bell, title: 'Ingreso registrado', detail: 'Camila ingresó a la institución', time: '07:38' },
+  { day: 'Hoy', icon: LogOut, title: 'Salida registrada', detail: 'Camila salió de la institución', time: '13:05' },
+  { day: 'Hoy', icon: Megaphone, title: 'Nuevo comunicado', detail: 'Reunión general el viernes', time: '11:20' },
+  { day: 'Hoy', icon: Bell, title: 'Ingreso registrado', detail: 'Camila ingresó a la institución', time: '07:38' },
+  { day: 'Ayer', icon: LogOut, title: 'Salida registrada', detail: 'Camila salió de la institución', time: '13:02' },
+  { day: 'Ayer', icon: Bell, title: 'Ingreso registrado', detail: 'Camila ingresó a la institución', time: '07:35' },
+]
+const notificationDays = ['Hoy', 'Ayer']
+
+// Pestañas de la barra inferior del teléfono; `screen` dice con qué pantalla del carrusel queda activa
+const tabs = [
+  { icon: Bell, label: 'Avisos', screens: [0] },
+  { icon: ScanLine, label: 'Escanear', screens: [1, 2] },
+  { icon: User, label: 'Perfil', screens: [] as number[] },
 ]
 
 const pendingReadings = ['07:36', '07:38', '07:41']
@@ -82,24 +96,28 @@ function QrExample() {
 
 function NotificationsScreen() {
   return (
-    <div>
-      <p className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink-faint">Hoy</p>
-      <ul className="mt-3 flex flex-col gap-3">
-        {notifications.map(({ icon: Icon, title, detail, time }) => (
-          <li key={title} className="flex items-start gap-3 rounded-2xl border border-line bg-white p-3 shadow-sm">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
-              <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex items-baseline justify-between gap-2">
-                <span className="text-sm font-semibold text-ink">{title}</span>
-                <span className="shrink-0 text-xs text-ink-faint">{time}</span>
-              </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">{detail}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+    <div className="flex flex-col gap-4">
+      {notificationDays.map((day) => (
+        <div key={day}>
+          <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint">{day}</p>
+          <ul className="mt-2 flex flex-col gap-2">
+            {notifications
+              .filter((item) => item.day === day)
+              .map(({ icon: Icon, title, detail, time }) => (
+                <li key={`${day}-${title}-${time}`} className="flex items-start gap-3 rounded-2xl border border-line bg-white px-3 py-2.5 shadow-sm">
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.6} aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline justify-between gap-2">
+                      <span className="text-[13px] font-semibold text-ink">{title}</span>
+                      <span className="shrink-0 text-[11px] text-ink-faint">{time}</span>
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{detail}</span>
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
     </div>
   )
 }
@@ -164,6 +182,7 @@ function PhoneCarousel({ index, setIndex }: { index: number; setIndex: (next: nu
   const [isPaused, setIsPaused] = useState(false)
   const [isInView, setIsInView] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const touchStartX = useRef<number | null>(null)
 
   useEffect(() => {
     const node = containerRef.current
@@ -198,25 +217,70 @@ function PhoneCarousel({ index, setIndex }: { index: number; setIndex: (next: nu
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
+      onTouchStart={(event) => {
+        touchStartX.current = event.touches[0].clientX
+      }}
+      onTouchEnd={(event) => {
+        const start = touchStartX.current
+        touchStartX.current = null
+        if (start === null) return
+        const dx = event.changedTouches[0].clientX - start
+        if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1))
+      }}
     >
-      <div className="relative mx-auto w-full max-w-[19rem]">
-        {/* Sombra neutra y suave detrás del teléfono (antes era un marco rosa) */}
+      <div className="relative mx-auto w-[17.5rem] max-w-full">
+        {/* Sombra neutra y suave detrás del teléfono */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 rounded-[2.5rem] shadow-[0_45px_80px_-35px_rgba(31,27,24,0.40),0_20px_40px_-25px_rgba(31,27,24,0.20)]"
+          className="absolute inset-0 -z-10 rounded-[2.9rem] shadow-[0_45px_80px_-35px_rgba(31,27,24,0.40),0_20px_40px_-25px_rgba(31,27,24,0.20)]"
         />
+        {/* Botones laterales del teléfono (volumen a la izquierda, encendido a la derecha) */}
+        <span aria-hidden="true" className="absolute -left-[3px] top-28 h-8 w-[3px] rounded-l-full bg-ink" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-40 h-12 w-[3px] rounded-l-full bg-ink" />
+        <span aria-hidden="true" className="absolute -right-[3px] top-36 h-16 w-[3px] rounded-r-full bg-ink" />
+
         <div
           role="img"
           aria-label={`Ejemplo de la app de Willay en un celular: ${screens[index].label}`}
-          className="rounded-[2.5rem] border-[10px] border-ink bg-warm px-3 pb-5 pt-3 shadow-[0_40px_70px_-30px_rgba(31,27,24,0.45)]"
+          className="relative flex aspect-[9/19] flex-col overflow-hidden rounded-[2.9rem] border-[9px] border-ink bg-warm"
         >
-          <div className="mx-auto h-1.5 w-16 rounded-full bg-ink/80" />
-          <div className="mt-4 flex items-center justify-between px-1">
-            <Logo className="h-6 w-6" withWordmark />
-            <Bell className="h-4 w-4 text-ink-soft" strokeWidth={1.8} aria-hidden="true" />
+          {/* Isla de la cámara y barra de estado: el ícono de wifi se apaga en la pantalla "sin conexión" */}
+          <div aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-[1.35rem] w-[5.2rem] -translate-x-1/2 rounded-full bg-ink" />
+          <div aria-hidden="true" className="flex items-center justify-between px-6 pt-3 text-[11px] font-semibold text-ink">
+            <span>07:38</span>
+            <span className="flex items-center gap-1">
+              <Signal className="h-3 w-3" strokeWidth={2.2} />
+              {index === 2 ? <WifiOff className="h-3 w-3 text-brand" strokeWidth={2.2} /> : <Wifi className="h-3 w-3" strokeWidth={2.2} />}
+              <BatteryFull className="h-3.5 w-3.5" strokeWidth={2} />
+            </span>
           </div>
-          <div key={index} className="animate-gallery-fade mt-5 h-[20.5rem] overflow-hidden">
+
+          <div className="mt-3 flex items-center justify-between px-5">
+            <Logo className="h-6 w-6" withWordmark />
+            <span className="relative">
+              <Bell className="h-[1.15rem] w-[1.15rem] text-ink-soft" strokeWidth={1.8} aria-hidden="true" />
+              {index === 0 && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand ring-2 ring-warm" />}
+            </span>
+          </div>
+
+          <div key={index} className="animate-gallery-fade mt-4 min-h-0 flex-1 overflow-hidden px-4">
             <Screen />
+          </div>
+
+          {/* Barra inferior de la app y el indicador de inicio */}
+          <div aria-hidden="true" className="border-t border-line bg-white/80 px-5 pb-2 pt-2">
+            <div className="flex items-center justify-around">
+              {tabs.map(({ icon: Icon, label, screens: active }) => {
+                const on = active.includes(index)
+                return (
+                  <span key={label} className={`flex flex-col items-center gap-0.5 text-[10px] font-medium ${on ? 'text-brand' : 'text-ink-faint'}`}>
+                    <Icon className="h-[1.1rem] w-[1.1rem]" strokeWidth={on ? 2 : 1.6} />
+                    {label}
+                  </span>
+                )
+              })}
+            </div>
+            <div className="mx-auto mt-2 h-1 w-24 rounded-full bg-ink/80" />
           </div>
         </div>
 
@@ -281,7 +345,7 @@ export default function MobileApp() {
           <SectionHeading
             align="left"
             eyebrow="App para Android"
-            title="Willay también en el celular de las familias"
+            title="Willay también en tu celular"
             subtitle="Los apoderados se enteran al momento y el personal puede registrar asistencia desde su teléfono"
           />
 

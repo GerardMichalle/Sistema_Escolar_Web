@@ -1,44 +1,45 @@
-import { Bell, BookOpen, FileSpreadsheet, Megaphone, ScanLine, ShieldCheck } from 'lucide-react'
+import { Bell, FileSpreadsheet, LayoutGrid, Megaphone, ScanLine, ShieldCheck } from 'lucide-react'
 import Container from '../components/Container'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
+import { whatsappLink } from '../lib/constants'
 
 const features = [
   {
     icon: ScanLine,
-    title: 'Asistencia por RFID',
+    title: 'Asistencia con tarjeta RFID o código QR',
     description:
-      'Cada estudiante pasa su tarjeta al ingresar. El sistema registra la hora y clasifica automáticamente puntualidad y tardanza según el horario de la institución',
+      'Cada estudiante marca su entrada con tarjeta RFID o código QR. Willay registra la hora y marca puntualidad o tardanza',
   },
   {
     icon: Bell,
-    title: 'Alertas en la plataforma',
+    title: 'Avisos en tiempo real',
     description:
-      'Apoderados y docentes reciben avisos dentro de Willay ante un ingreso, un comunicado nuevo, una libreta publicada o un registro de conducta',
+      'Los apoderados reciben un aviso en cada ingreso y salida, en la plataforma y en el celular',
   },
   {
-    icon: BookOpen,
-    title: 'Libretas de notas digitales',
+    icon: LayoutGrid,
+    title: 'Módulos según tu institución',
     description:
-      'El tutor sube la libreta oficial cada bimestre. Las familias la consultan y descargan cuando quieran, sin esperar la reunión presencial',
+      'Notas y libretas, conducta y convivencia son opcionales: activamos solo lo que tu institución necesita',
   },
   {
     icon: Megaphone,
     title: 'Comunicados con seguimiento',
     description:
-      'Envía comunicados institucionales o por aula, y verifica quién los ha leído y quién todavía no',
+      'Envía un comunicado a toda la institución o a un aula, y mira quién ya lo leyó y quién no',
   },
   {
     icon: FileSpreadsheet,
-    title: 'Reportes en segundos',
+    title: 'Reportes y exportación a Excel',
     description:
-      'Exporta el padrón de estudiantes y los registros de asistencia en Excel, listos para compartir con dirección',
+      'Exporta la asistencia y el padrón en Excel en segundos, listos para dirección',
   },
   {
     icon: ShieldCheck,
-    title: 'Perfiles con permisos diferenciados',
+    title: 'Control de accesos',
     description:
-      'Dirección, docentes, estudiantes, apoderados y personal administrativo: cada uno accede solo a lo que le corresponde',
+      'Cada perfil ve solo lo que le corresponde, y el administrador revisa quién hizo cada cambio',
   },
 ]
 
@@ -61,6 +62,21 @@ export default function Features() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={160}>
+          <p className="mt-14 text-center text-sm text-ink-faint">
+            <span className="font-medium text-ink-soft">Próximamente:</span> asistencia de docentes, personal y empresas pequeñas
+            <span aria-hidden="true"> · </span>
+            <a
+              href={whatsappLink('Hola, quiero que me avisen cuando esté lista la asistencia de docentes, personal y empresas')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand underline-offset-4 hover:underline"
+            >
+              Avísame
+            </a>
+          </p>
+        </Reveal>
       </Container>
     </section>
   )

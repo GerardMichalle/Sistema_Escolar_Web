@@ -1,4 +1,4 @@
-import { Bell, BookOpen, ChevronLeft, ChevronRight, FileSpreadsheet, ScanLine } from 'lucide-react'
+import { Bell, ChevronLeft, ChevronRight, FileSpreadsheet, Megaphone, ScanLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import Container from '../components/Container'
 import MockupFrame from '../components/MockupFrame'
@@ -10,14 +10,14 @@ import modoEstudianteScreenshot from '../assets/screenshots/modoestudiante2.png'
 
 const points = [
   { icon: ScanLine, text: 'Asistencia registrada en el momento en que el estudiante ingresa' },
-  { icon: Bell, text: 'Alertas automáticas para la familia dentro de la plataforma' },
-  { icon: BookOpen, text: 'Libretas y comunicados publicados en un par de clics' },
+  { icon: Bell, text: 'Avisos automáticos en la plataforma y en el celular' },
+  { icon: Megaphone, text: 'Comunicados en un par de clics, con seguimiento de lectura' },
   { icon: FileSpreadsheet, text: 'Reportes listos para exportar cuando los necesites' },
 ]
 
 const floatingBadges = [
   { text: 'Entrada registrada · 07:38', className: 'left-2 top-3 lg:left-[-2%] lg:top-[24%]', delay: '0s' },
-  { text: 'Libreta publicada', className: 'right-2 top-3 lg:right-[-2%] lg:top-[46%]', delay: '1.2s' },
+  { text: 'Aviso enviado', className: 'right-2 top-3 lg:right-[-2%] lg:top-[46%]', delay: '1.2s' },
   { text: 'Comunicado enviado', className: 'left-2 bottom-3 lg:left-[1%] lg:bottom-[18%]', delay: '2.4s' },
   { text: '98% de asistencia hoy', className: 'right-2 bottom-16 lg:right-[3%] lg:bottom-[9%]', delay: '0.6s' },
 ]
@@ -35,8 +35,8 @@ const slides = [
   },
   {
     src: modoLibretasScreenshot,
-    label: 'Libretas y notas',
-    alt: 'Carga de libretas digitales por el profesor en Willay',
+    label: 'Notas y libretas (módulo opcional)',
+    alt: 'Carga de libretas digitales por el profesor en Willay, un módulo opcional',
   },
   {
     src: modoEstudianteScreenshot,
@@ -160,7 +160,7 @@ export default function InteractiveShowcase() {
             Una plataforma diseñada para simplificar tu día
           </h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
-            Desde el ingreso del estudiante hasta el reporte que llega a dirección, Willay conecta
+            Desde el ingreso hasta el reporte que llega a dirección, Willay conecta
             cada paso de la gestión diaria en una sola vista
           </p>
 

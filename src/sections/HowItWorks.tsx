@@ -7,19 +7,19 @@ const steps = [
     number: '01',
     icon: Upload,
     title: 'Registra',
-    description: 'Configura aulas, estudiantes, docentes y apoderados. La matrícula se puede importar masivamente desde Excel',
+    description: 'Activamos los módulos que necesitas y cargas tus aulas, estudiantes y docentes. La matrícula se puede importar desde Excel',
   },
   {
     number: '02',
     icon: Radio,
     title: 'Gestiona',
-    description: 'El estudiante pasa su tarjeta al entrar; el sistema registra la asistencia y alerta a la familia automáticamente',
+    description: 'El estudiante pasa su tarjeta o muestra su QR al entrar; Willay registra la asistencia y avisa a los apoderados',
   },
   {
     number: '03',
     icon: ChartNoAxesCombined,
     title: 'Supervisa',
-    description: 'Consulta indicadores en tiempo real, publica libretas y comunicados, y descarga reportes cuando los necesites',
+    description: 'Consulta indicadores en tiempo real, publica comunicados y descarga reportes cuando los necesites',
   },
 ]
 
@@ -47,8 +47,8 @@ export default function HowItWorks() {
             <Reveal key={number} delay={index * 100}>
               <article className="relative h-full rounded-3xl border border-line bg-white p-7 shadow-[0_18px_35px_-30px_rgba(31,27,24,0.35)] transition-transform duration-300 hover:-translate-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                    <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                  <span className="flex h-12 items-center text-brand">
+                    <Icon className="h-8 w-8" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <span className="font-display text-3xl text-brand-accent">{number}</span>
                 </div>

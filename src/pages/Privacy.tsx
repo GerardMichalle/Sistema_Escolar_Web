@@ -24,10 +24,8 @@ export default function Privacy() {
       <main className="flex-1 py-16 sm:py-20">
         <Container className="max-w-4xl">
           <div className="mx-auto max-w-3xl">
-            <div className="flex items-center gap-2 text-brand">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft">
-                <ShieldCheck className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-              </span>
+            <div className="flex items-center gap-2.5 text-brand">
+              <ShieldCheck className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
               <span className="text-xs font-semibold uppercase tracking-[0.16em]">Información legal</span>
             </div>
 
@@ -35,14 +33,23 @@ export default function Privacy() {
               Política de privacidad
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              Willay es la plataforma tecnológica que un colegio contrata para gestionar su
-              asistencia, comunicación y registro académico. En términos de la Ley N.º 29733, Ley
-              de Protección de Datos Personales del Perú, y su Reglamento (D.S. N.º 016-2024-JUS):{' '}
-              <strong className="text-ink">el colegio es el titular del banco de datos
-              personales</strong> de sus alumnos, apoderados y docentes, y{' '}
-              <strong className="text-ink">Willay actúa como encargado del tratamiento</strong>,
-              procesando esos datos únicamente por cuenta e instrucción del colegio, bajo un
+              Willay es la plataforma que una institución educativa (jardín, instituto o centro
+              educativo) contrata para gestionar su asistencia y su comunicación y, según los
+              módulos que active, sus notas y libretas, la conducta y la convivencia. En términos
+              de la Ley N.º 29733, Ley de Protección de Datos Personales del Perú, y su Reglamento
+              (D.S. N.º 016-2024-JUS):{' '}
+              <strong className="text-ink">la institución es la titular del banco de datos
+              personales</strong> de sus estudiantes, apoderados y docentes, y{' '}
+              <strong className="text-ink">Willay actúa como encargada del tratamiento</strong>,
+              procesando esos datos únicamente por cuenta e instrucción de la institución, bajo un
               acuerdo escrito de encargo de tratamiento.
+            </p>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
+              Además, <strong className="text-ink">cualquier persona puede crear una cuenta
+              personal en Willay Academy</strong>, la sección de cursos de Willay. Esas cuentas no
+              pertenecen a ninguna institución: en su caso,{' '}
+              <strong className="text-ink">Willay es titular del banco de datos y responsable del
+              tratamiento</strong>.
             </p>
 
             <div className="mt-10 rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8">
@@ -50,8 +57,13 @@ export default function Privacy() {
                 <FileText className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.8} aria-hidden="true" />
                 <div className="text-sm leading-relaxed text-ink-soft">
                   <p className="font-medium text-ink">Información del proveedor</p>
-                  <p className="mt-1">Willay es operada por un CEO, con atención a través de willaysoporte@gmail.com.</p>
-                  <p className="mt-2 text-ink-faint">Última actualización: 13 de septiembre de 2026.</p>
+                  <p className="mt-1">
+                    Willay es operada por Willay Support SAC, con atención en Lima, Perú. Contacto:{' '}
+                    <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+                      willaysoporte@gmail.com
+                    </a>
+                  </p>
+                  <p className="mt-2 text-ink-faint">Última actualización: 4 de diciembre de 2026</p>
                 </div>
               </div>
             </div>
@@ -60,11 +72,13 @@ export default function Privacy() {
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">1. Alcance</h2>
                 <p className="mt-3">
-                  Esta política aplica al sitio web de Willay y a la aplicación móvil Willay para
-                  Android, usados por personal administrativo, docentes, alumnos y apoderados de
-                  los colegios que contratan la plataforma. Describe qué datos personales
-                  tratamos, con qué fin, por cuánto tiempo, con quién los compartimos y cómo
-                  puedes ejercer tus derechos sobre ellos.
+                  En esta política, «Willay» es Willay Support SAC, con atención en Lima, Perú. La
+                  política aplica a los sitios web de Willay (willay.app y willayedu.com) y a la
+                  aplicación móvil Willay para Android, usados por personal administrativo,
+                  docentes, estudiantes y apoderados de las instituciones que contratan la
+                  plataforma, y por las personas que crean una cuenta personal en Willay Academy.
+                  Describe qué datos personales tratamos, con qué fin, por cuánto tiempo, con
+                  quién los compartimos y cómo puedes ejercer tus derechos sobre ellos.
                 </p>
               </section>
 
@@ -81,63 +95,161 @@ export default function Privacy() {
                     </thead>
                     <tbody>
                       <tr>
-                        <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Alumno</td>
+                        <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Estudiante</td>
                         <td className="border-b border-line px-4 py-3 align-top">
-                          Nombres y apellidos, DNI, fecha de nacimiento, fotografía de perfil,
-                          grado y sección, código de estudiante, código de tarjeta RFID/QR de su
-                          credencial, registros de asistencia (hora y punto de acceso de
-                          entrada/salida), notas de conducta (méritos y observaciones), libretas y
-                          notas académicas.
+                          Nombres y apellidos, DNI, fecha de nacimiento, fotografía de perfil y de
+                          portada, aula (grado y sección), código de estudiante, código de tarjeta
+                          RFID/QR de su credencial y registros de asistencia (hora, punto de
+                          acceso, entrada o salida, y si la lectura fue fuera de su turno). Solo si
+                          la institución activa esos módulos: notas de conducta (méritos y
+                          observaciones), libretas y notas académicas.
                         </td>
                       </tr>
                       <tr>
                         <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Apoderado (padre/madre/tutor)</td>
                         <td className="border-b border-line px-4 py-3 align-top">
                           Nombres y apellidos, DNI, teléfono, correo electrónico, vínculo con el/los
-                          alumno(s) a su cargo, notificaciones de ingreso/salida de sus hijos.
+                          estudiante(s) a su cargo, notificaciones de ingreso/salida de sus hijos.
                         </td>
                       </tr>
                       <tr>
                         <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Docente / personal administrativo</td>
                         <td className="border-b border-line px-4 py-3 align-top">
-                          Nombres y apellidos, correo electrónico, rol dentro del colegio, aulas o
-                          cursos asignados, registros de actividad relevantes a su función (por
-                          ejemplo, quién registró una nota de conducta o publicó un comunicado).
+                          Nombres y apellidos, correo electrónico, DNI y teléfono (si la
+                          institución los registra), especialidad, rol dentro de la institución,
+                          aulas o cursos asignados, y el registro de lo que hace en la plataforma
+                          (por ejemplo, quién registró una nota de conducta o publicó un
+                          comunicado).
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Comunicados y módulos opcionales</td>
+                        <td className="border-b border-line px-4 py-3 align-top">
+                          Comunicados: título, texto, imagen opcional, y quién los leyó y cuándo
+                          (para el seguimiento de lectura). Si la institución activa el módulo de
+                          convivencia: los reportes (categoría, descripción y archivos adjuntos) y
+                          quién los envió. Si activa notas y libretas: el documento de la libreta
+                          que sube el tutor.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Cuenta personal de Willay Academy</td>
+                        <td className="border-b border-line px-4 py-3 align-top">
+                          Nombres y apellidos, correo electrónico, contraseña (cifrada), la
+                          aceptación de los términos y de esta política, y la dirección IP desde la
+                          que se creó la cuenta (para impedir que se creen cuentas falsas en
+                          masa). Si decides subirla, tu fotografía de perfil. Para comprobar que
+                          el correo es tuyo, también un código temporal de 6 dígitos que se te
+                          envía a ese correo y la fecha en que lo confirmaste.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Quien estudia en Willay Academy (estudiantes, docentes, apoderados y cuentas personales)</td>
+                        <td className="border-b border-line px-4 py-3 align-top">
+                          Avance en cada curso: qué ejercicios resolvió y si usó ayuda, pasos
+                          marcados como hechos, puntaje de los quizzes, días en que estudió (para
+                          la racha), última lección abierta y el nombre que elige para su
+                          certificado. No se guardan las respuestas que escribe.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top font-medium text-ink">Quien compra un curso de pago de Willay Academy</td>
+                        <td className="border-b border-line px-4 py-3 align-top">
+                          Nombre y correo de la cuenta, curso comprado, medio de pago (Yape, Plin
+                          o PayPal), monto y moneda, número de operación (o ID de la transacción
+                          de PayPal) y nombre del pagador, tal como la persona los escribe al
+                          registrar el pago, estado de la revisión (en revisión, aprobado o
+                          rechazado), motivo si se rechaza, y las fechas. No recibimos ni
+                          guardamos datos de tarjetas ni las claves de Yape, Plin o PayPal.
                         </td>
                       </tr>
                       <tr>
                         <td className="px-4 py-3 align-top font-medium text-ink">Cualquier usuario con cuenta</td>
                         <td className="px-4 py-3 align-top">
                           Correo y contraseña (la contraseña se guarda cifrada, nunca en texto
-                          plano), fotografía de perfil opcional, historial de inicios de sesión,
-                          preferencias de notificación.
+                          plano), fotografía de perfil opcional, fecha del último acceso, registro
+                          de inicios de sesión (fecha, hora y dirección IP), preferencias de
+                          notificación.
                         </td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
+                <p className="mt-4">
+                  <strong className="text-ink">Registro de actividad.</strong> La plataforma
+                  registra quién hizo cada acción importante (por ejemplo, publicar un
+                  comunicado, registrar una nota de conducta o cambiar un dato), con la fecha, la
+                  hora y la dirección IP, para la seguridad del sistema y para que el
+                  administrador de cada institución pueda revisar lo ocurrido en su propia
+                  institución, en la pantalla Actividad. Los registros de inicio de sesión se
+                  eliminan automáticamente a los 90 días y los de renovación de sesión, a los 30
+                  días.
+                </p>
 
                 <h3 className="mt-6 text-base font-semibold text-ink">Datos específicos de la aplicación móvil</h3>
                 <ul className="mt-3 list-disc space-y-2 pl-5">
                   <li>
                     <strong className="text-ink">Cámara:</strong> se usa únicamente para escanear
                     el código QR de la credencial de un estudiante al registrar asistencia. La app
-                    no guarda fotos ni video de la cámara — solo lee el texto del código QR en el
+                    no guarda fotos ni video de la cámara: solo lee el texto del código QR en el
                     momento del escaneo.
                   </li>
                   <li>
                     <strong className="text-ink">Notificaciones push:</strong> si el usuario las
                     activa, el dispositivo recibe un identificador de Firebase Cloud Messaging
-                    (FCM), usado exclusivamente para enviarle avisos del colegio (ingreso/salida
-                    de un hijo, comunicados). Este identificador no se usa para publicidad ni se
-                    comparte con anunciantes — Willay no muestra publicidad.
+                    (FCM), usado exclusivamente para enviarle avisos de la institución
+                    (ingreso/salida de un hijo, comunicados). En la versión web, si activas los
+                    avisos del navegador, guardamos la suscripción que tu navegador genera (una
+                    dirección de su servicio de notificaciones y sus claves de cifrado) con el
+                    mismo fin. Estos identificadores no se usan para publicidad ni se comparten
+                    con anunciantes: Willay no muestra publicidad.
                   </li>
                   <li>
                     <strong className="text-ink">Almacenamiento local del dispositivo:</strong> la
                     sesión iniciada y, en el caso del personal que usa el celular como lector de
                     asistencia, la credencial del lector configurada y las lecturas de asistencia
-                    pendientes de sincronizar si el dispositivo se quedó sin conexión — todo esto
-                    se guarda solo en el propio dispositivo, no se envía a ningún tercero.
+                    pendientes de sincronizar si el dispositivo se quedó sin conexión: todo esto
+                    se guarda solo en el propio dispositivo, no se envía a ningún tercero. Willay
+                    Academy guarda además en el dispositivo una copia del avance de cada curso,
+                    separada por persona, para no perder lo hecho si se corta la conexión; se
+                    borra al cerrar sesión.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Compras:</strong> la app Android no permite
+                    comprar cursos. Las compras se hacen solo en el sitio web.
+                  </li>
+                </ul>
+
+                <h3 className="mt-6 text-base font-semibold text-ink">Datos de este sitio web (willayedu.com)</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  <li>
+                    <strong className="text-ink">Tu visita:</strong> como en cualquier sitio web,
+                    el servidor que lo aloja (Vercel) recibe la dirección IP y datos técnicos de
+                    tu visita, y las tipografías se cargan desde Google Fonts, que también recibe
+                    tu dirección IP. No usamos herramientas de analítica ni cookies de publicidad
+                    o de seguimiento.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Encuesta de experiencia:</strong> si decides
+                    responderla, guardamos tu calificación (de 1 a 5), tu comentario opcional
+                    (hasta 280 caracteres) y un identificador aleatorio que se crea en tu
+                    navegador para que la encuesta no se repita. No pedimos nombre ni correo, y te
+                    pedimos no escribir datos personales en el comentario.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Asistente de chat:</strong> funciona en tu
+                    navegador: lo que escribes no se envía a ningún servidor.
+                  </li>
+                  <li>
+                    <strong className="text-ink">WhatsApp y correo:</strong> si pulsas un botón
+                    para escribirnos, se abre WhatsApp o tu aplicación de correo con un mensaje
+                    listo para enviar. Lo que compartas desde ahí se rige por las condiciones de
+                    esos servicios.
+                  </li>
+                  <li>
+                    <strong className="text-ink">Almacenamiento del navegador:</strong> se usa
+                    solo para recordar que ya respondiste la encuesta y detalles menores del
+                    asistente de chat.
                   </li>
                 </ul>
               </section>
@@ -145,14 +257,18 @@ export default function Privacy() {
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">3. Para qué usamos estos datos</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5">
-                  <li>Registrar y consultar la asistencia diaria (entrada/salida) de cada alumno.</li>
-                  <li>Notificar a los apoderados cuando su hijo ingresa o sale del colegio.</li>
-                  <li>Gestionar matrículas, aulas, cursos y el registro de conducta y libretas.</li>
+                  <li>Registrar y consultar la asistencia diaria (entrada/salida) de cada estudiante.</li>
+                  <li>Notificar a los apoderados cuando su hijo ingresa o sale de la institución.</li>
+                  <li>Gestionar estudiantes, aulas y turnos y, si la institución activa esos módulos, sus notas y libretas, la conducta y la convivencia.</li>
                   <li>Emitir la credencial digital/física del estudiante (código QR).</li>
-                  <li>Publicar y distribuir comunicados del colegio.</li>
+                  <li>Publicar y distribuir comunicados de la institución.</li>
                   <li>Administrar cuentas de usuario, autenticación y control de acceso por rol.</li>
-                  <li>Generar reportes y estadísticas agregadas para la dirección del colegio.</li>
-                  <li>Mantener un registro de auditoría de acciones administrativas sensibles.</li>
+                  <li>Generar reportes y estadísticas agregadas para la dirección de la institución.</li>
+                  <li>Mantener un registro de actividad (auditoría) de las acciones importantes.</li>
+                  <li>Brindar los cursos de Willay Academy y guardar el avance de cada persona para que pueda retomarlo desde cualquier dispositivo.</li>
+                  <li>Verificar que el correo de una cuenta personal pertenece a quien la crea, con un código que se envía a ese correo.</li>
+                  <li>Registrar y revisar los pagos de los cursos de pago, y dar acceso al curso cuando el pago se aprueba.</li>
+                  <li>Conocer la experiencia de quienes visitan este sitio web y mejorarlo, con la encuesta opcional.</li>
                 </ul>
                 <p className="mt-3">
                   Willay no usa estos datos con fines publicitarios ni los vende ni los cede a
@@ -163,11 +279,19 @@ export default function Privacy() {
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">4. Base legal</h2>
                 <p className="mt-3">
-                  El tratamiento se sustenta en el consentimiento otorgado por el colegio (como
-                  titular del banco de datos) al momento de la matrícula, conforme al Artículo 13
-                  de la Ley N.º 29733, así como en la ejecución de la relación contractual entre
-                  el colegio y las familias, y en el cumplimiento de obligaciones vinculadas a la
-                  prestación del servicio educativo.
+                  El tratamiento se sustenta en el consentimiento otorgado por la institución
+                  (como titular del banco de datos) al momento de la matrícula, conforme al
+                  Artículo 13 de la Ley N.º 29733, así como en la ejecución de la relación
+                  contractual entre la institución y las familias, y en el cumplimiento de
+                  obligaciones vinculadas a la prestación del servicio educativo.
+                </p>
+                <p className="mt-3">
+                  En las cuentas personales de Willay Academy, el tratamiento se basa en el
+                  consentimiento que la persona otorga al crear su cuenta, cuando acepta los
+                  términos y esta política (Artículo 13 de la Ley N.º 29733). Puede retirarlo en
+                  cualquier momento eliminando su cuenta. En las compras de cursos, el
+                  tratamiento se basa además en la ejecución de la compra que la propia persona
+                  solicita.
                 </p>
               </section>
 
@@ -176,26 +300,64 @@ export default function Privacy() {
                 <p className="mt-3">
                   De acuerdo con el Artículo 22 del Reglamento de la Ley N.º 29733, el tratamiento
                   de datos personales de menores de edad requiere el consentimiento de quien
-                  ejerce su patria potestad o tutela. Este consentimiento lo recaba el colegio
-                  directamente con el padre, madre o apoderado al momento de la matrícula — Willay
-                  no solicita ni recibe consentimiento directamente de los alumnos menores de
-                  edad, y no permite que un alumno cree su propia cuenta sin que el colegio la
-                  haya dado de alta primero.
+                  ejerce su patria potestad o tutela. En las cuentas que da una institución, este
+                  consentimiento lo recaba la institución directamente con el padre, madre o
+                  apoderado al momento de la matrícula, y Willay no solicita ni recibe
+                  consentimiento directamente de los estudiantes menores de edad.
+                </p>
+                <p className="mt-3">
+                  Willay Academy permite que cualquier persona cree una cuenta personal. Quien
+                  tenga menos de 14 años solo puede crearla con el permiso de su madre, padre o
+                  tutor, y así lo declara al registrarse. Para estas cuentas pedimos solo los
+                  datos mínimos (nombre, correo y contraseña), no mostramos publicidad y no
+                  compartimos sus datos con terceros con fines comerciales. Si eres madre, padre o
+                  tutor y tu hija o hijo creó una cuenta sin tu permiso, escríbenos a{' '}
+                  <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+                    willaysoporte@gmail.com
+                  </a>{' '}
+                  y la eliminaremos.
                 </p>
                 <p className="mt-3">
                   Los derechos sobre los datos de un menor (acceso, rectificación, cancelación,
-                  oposición) los ejerce su padre, madre o apoderado, directamente ante el colegio.
+                  oposición) los ejerce su padre, madre o apoderado, directamente ante la
+                  institución.
                 </p>
               </section>
 
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">6. Conservación de los datos</h2>
                 <p className="mt-3">
-                  Los datos se conservan mientras el alumno, apoderado o docente mantenga vínculo
-                  activo con el colegio, y durante el plazo adicional que exija la normativa
-                  educativa o tributaria aplicable para la conservación de registros escolares.
-                  Cuando el colegio instruye la eliminación de un registro (por ejemplo, al
-                  retirarse un estudiante), Willay la ejecuta sobre los sistemas que administra.
+                  Los datos se conservan mientras el estudiante, apoderado o docente mantenga
+                  vínculo activo con la institución, y durante el plazo adicional que exija la
+                  normativa educativa o tributaria aplicable para la conservación de registros
+                  escolares. Cuando la institución instruye la eliminación de un registro (por
+                  ejemplo, al retirarse un estudiante), Willay la ejecuta sobre los sistemas que
+                  administra.
+                </p>
+                <p className="mt-3">
+                  Las cuentas personales de Willay Academy se conservan mientras la persona no las
+                  elimine. Al eliminarla (en Willay Academy, menú de tu cuenta,{' '}
+                  <em>Eliminar mi cuenta</em>) se borran de inmediato tu nombre, tu correo, tu
+                  contraseña, tu foto, tu avance en los cursos y tus sesiones abiertas. Por
+                  seguridad conservamos un registro técnico de accesos (fecha, hora y dirección IP
+                  de los inicios de sesión y de la creación y eliminación de la cuenta), ya sin
+                  vínculo con tu nombre ni con tu correo. Los datos eliminados pueden seguir en las
+                  copias de seguridad de la base de datos durante un tiempo limitado, hasta que
+                  estas se reemplacen por otras nuevas.
+                </p>
+                <p className="mt-3">
+                  <strong className="text-ink">Excepción: pagos de cursos.</strong> El registro de
+                  un pago de un curso de pago es un registro contable y no se borra al eliminar la
+                  cuenta. Se conservan el nombre y el correo que la persona tenía en ese momento,
+                  el curso, el monto, el medio de pago, el número de operación y las fechas,
+                  durante el plazo que exijan las normas contables y tributarias, y solo se usan
+                  para atender esa compra y esas obligaciones. Quien elimina su cuenta pierde el
+                  acceso a los cursos de pago.
+                </p>
+                <p className="mt-3">
+                  Las respuestas de la encuesta de este sitio web (calificación, comentario
+                  opcional e identificador aleatorio) no incluyen tu nombre ni tu correo. Si
+                  quieres que se elimine tu respuesta, escríbenos al correo de contacto.
                 </p>
               </section>
 
@@ -222,18 +384,41 @@ export default function Privacy() {
                         <td className="border-b border-line px-4 py-3 align-top">Todos los datos descritos en la sección 2</td>
                       </tr>
                       <tr>
-                        <td className="border-b border-line px-4 py-3 align-top">Google Firebase Cloud Messaging</td>
-                        <td className="border-b border-line px-4 py-3 align-top">Entregar notificaciones push a la app Android</td>
-                        <td className="border-b border-line px-4 py-3 align-top">Identificador del dispositivo (token FCM), título y texto del aviso</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Vercel</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Alojar las páginas de los sitios web y recibir las respuestas de la encuesta de este sitio</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Dirección IP y datos técnicos de cada visita (registros de acceso estándar); respuestas de la encuesta</td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top">Neon (base de datos en la nube)</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Guardar las respuestas de la encuesta de este sitio</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Calificación, comentario opcional e identificador aleatorio</td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top">Google Fonts</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Cargar las tipografías de los sitios web</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Dirección IP de quien visita el sitio</td>
+                      </tr>
+                      <tr>
+                        <td className="border-b border-line px-4 py-3 align-top">Google Firebase Cloud Messaging y el servicio de notificaciones de tu navegador</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Entregar notificaciones push a la app Android y al navegador</td>
+                        <td className="border-b border-line px-4 py-3 align-top">Identificador del dispositivo o del navegador, título y texto del aviso</td>
                       </tr>
                       <tr>
                         <td className="px-4 py-3 align-top">Resend</td>
-                        <td className="px-4 py-3 align-top">Envío de correos transaccionales (activación de cuenta, recuperación de contraseña)</td>
-                        <td className="px-4 py-3 align-top">Correo electrónico, nombre</td>
+                        <td className="px-4 py-3 align-top">Envío de correos transaccionales (activación de cuenta, recuperación de contraseña, verificación del correo y avisos sobre tu compra)</td>
+                        <td className="px-4 py-3 align-top">Correo electrónico, nombre y el contenido del aviso</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
+                <p className="mt-4">
+                  <strong className="text-ink">Pagos de cursos.</strong> Quien compra paga desde su
+                  propia app de Yape o de Plin, o en la página de PayPal. Willay no recibe ni
+                  guarda los datos de tu tarjeta ni las claves de esos servicios: solo guarda lo
+                  que tú escribes al registrar el pago (número de operación o ID de la
+                  transacción, y tu nombre). Esos servicios tratan tus datos según sus propias
+                  políticas de privacidad.
+                </p>
                 <p className="mt-4">
                   Algunos de estos proveedores procesan datos en servidores fuera del Perú
                   (transferencia internacional de datos personales), lo cual se realiza conforme
@@ -247,9 +432,11 @@ export default function Privacy() {
                 <ul className="mt-3 list-disc space-y-2 pl-5">
                   <li>Las contraseñas se almacenan cifradas (nunca en texto plano).</li>
                   <li>Toda comunicación entre la app/web y el servidor viaja cifrada (HTTPS/TLS).</li>
+                  <li>Los datos de cada institución están aislados de los de las demás.</li>
                   <li>El acceso a cada dato está limitado según el rol del usuario (un docente no ve lo mismo que un administrador; un apoderado solo ve a sus propios hijos).</li>
                   <li>Las fotografías y documentos se sirven mediante enlaces firmados de corta duración, no URLs públicas permanentes.</li>
-                  <li>El código QR de la credencial no contiene datos personales — solo un identificador que únicamente tiene sentido dentro del sistema del colegio.</li>
+                  <li>El código QR de la credencial no contiene datos personales: solo un identificador que únicamente tiene sentido dentro del sistema de la institución.</li>
+                  <li>Hacemos copias de seguridad periódicas de la base de datos para poder recuperar la información ante una falla.</li>
                 </ul>
               </section>
 
@@ -267,13 +454,21 @@ export default function Privacy() {
                   <li><strong className="text-ink">Oposición:</strong> oponerte a un tratamiento específico de tus datos.</li>
                 </ul>
                 <p className="mt-3">
-                  Para ejercer estos derechos, contacta primero a tu colegio (titular del banco de
-                  datos), o escríbenos directamente a{' '}
+                  Para ejercer estos derechos, contacta primero a tu institución (titular del
+                  banco de datos), o escríbenos directamente a{' '}
                   <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
                     willaysoporte@gmail.com
                   </a>{' '}
-                  y coordinaremos con el colegio correspondiente. Responderemos dentro de los
+                  y coordinaremos con la institución correspondiente. Responderemos dentro de los
                   plazos establecidos por la Ley N.º 29733 y su Reglamento.
+                </p>
+                <p className="mt-3">
+                  Si tienes una cuenta personal de Willay Academy, ejerces estos derechos
+                  directamente ante Willay: puedes eliminar tu cuenta tú mismo desde el menú de tu
+                  cuenta, o escribirnos al mismo correo. Los pasos y lo que se conserva están en{' '}
+                  <a href="https://willay.app/legal/eliminar-cuenta" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+                    Eliminar mi cuenta
+                  </a>.
                 </p>
               </section>
 
@@ -282,18 +477,21 @@ export default function Privacy() {
                 <p className="mt-3">
                   Podemos actualizar esta política para reflejar cambios en el sistema o en la
                   normativa aplicable. La fecha de "Última actualización" en la parte superior
-                  indica la versión vigente. Cambios significativos se comunicarán a los colegios
-                  clientes.
+                  indica la versión vigente. Cambios significativos se comunicarán a las
+                  instituciones clientes y, en las cuentas personales, con un aviso en la
+                  plataforma o por correo.
                 </p>
               </section>
 
               <section>
                 <h2 className="text-xl font-medium text-ink sm:text-2xl">11. Contacto</h2>
                 <p className="mt-3">
+                  Willay Support SAC, con atención en Lima, Perú.
+                  <br />
                   Correo:{' '}
                   <a href="mailto:willaysoporte@gmail.com" className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
                     willaysoporte@gmail.com
-                  </a>.
+                  </a>
                 </p>
               </section>
             </article>

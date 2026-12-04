@@ -1,9 +1,9 @@
-import { BookOpen, ChartNoAxesCombined, MessageSquare, ScanLine, ShieldCheck } from 'lucide-react'
+import { ChartNoAxesCombined, LayoutGrid, MessageSquare, ScanLine, ShieldCheck } from 'lucide-react'
 
 const features = [
   { icon: ScanLine, label: 'Asistencia en tiempo real' },
   { icon: MessageSquare, label: 'Comunicados al instante' },
-  { icon: BookOpen, label: 'Libretas digitales' },
+  { icon: LayoutGrid, label: 'Módulos según tu institución' },
   { icon: ChartNoAxesCombined, label: 'Reportes listos para decidir' },
   { icon: ShieldCheck, label: 'Accesos protegidos por rol' },
 ]

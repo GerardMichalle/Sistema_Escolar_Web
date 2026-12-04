@@ -24,7 +24,7 @@ export default function CTA() {
             </h2>
             <p className="relative mx-auto mt-4 max-w-lg text-balance text-white/70">
               Agenda una demostración sin costo y descubre cómo Willay simplifica la asistencia,
-              la comunicación y el seguimiento de tus estudiantes
+              la comunicación y la gestión de tu institución
             </p>
 
             <div className="relative mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">

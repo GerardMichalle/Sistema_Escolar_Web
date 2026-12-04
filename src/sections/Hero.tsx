@@ -23,14 +23,14 @@ export default function Hero() {
         <div>
           <Reveal>
             <h1 className="mt-6 text-4xl font-medium leading-[1.08] text-ink sm:text-5xl lg:text-[3.4rem]">
-              Todo el control de tu institución educativa en un solo lugar
+              Todo el control de tu institución en un solo lugar
             </h1>
           </Reveal>
 
           <Reveal delay={80}>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
-              Willay gestiona asistencia, estudiantes, comunicación con las familias, libretas de
-              notas y reportes desde una sola plataforma moderna, con cursos gratuitos para todos nuestros usuarios y soporte en línea
+              Willay registra la asistencia con tarjeta o código QR, avisa al instante y reúne
+              comunicados y reportes en una sola plataforma, con app Android y soporte en línea
             </p>
           </Reveal>
 
@@ -45,7 +45,7 @@ export default function Hero() {
           <Reveal delay={240}>
             <p className="mt-10 max-w-md text-sm leading-relaxed text-ink-faint">
               <span className="font-medium text-ink-soft">Willay</span> viene del quechua:{' '}
-              <em className="not-italic text-ink-soft">avisar, contar, hacer saber</em>. Gestiona tu centro educativo y mantén a las familias informadas al instante
+              <em className="not-italic text-ink-soft">avisar, contar, hacer saber</em>. Gestiona la asistencia de tu institución y mantén informados a todos, al instante
             </p>
           </Reveal>
         </div>
